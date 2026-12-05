@@ -20,7 +20,9 @@ Skillflow
     webconsulting
 
 :License:
-    This document is published under the Open Publication License.
+    This document is published under the
+    `Creative Commons BY 4.0 <https://creativecommons.org/licenses/by/4.0/>`__
+    license.
 
 :Rendered:
     |today|
