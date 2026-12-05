@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.10.2 — 2026-12-05
+
+### Changed
+
+- nr-llm has no upper limit below 2.0 any more: the constraint is
+  `^0.34 || ^0.35 || ^0.41.3 || >=0.51.1 <2.0`, so a new nr-llm release no
+  longer waits for a Skillflow release. The price: a later nr-llm that changes
+  something Skillflow uses is installed without Composer objecting. Tested up
+  to 0.55.2, with no code changes needed: every nr-llm class Skillflow uses,
+  the skill table and nr-llm's backend routes and icons are unchanged from
+  0.51.1 to 0.55.2. PHPStan, Rector, Fractor, the unit tests and the
+  functional tests pass against nr-llm 0.55.2 on TYPO3 14.3.12, and the unit
+  and functional tests also against 0.52.1, 0.53.0 and 0.54.0. CI adds nr-llm
+  0.55 on PHP 8.4 and 8.5.
+
 ## 1.10.1 — 2026-11-20
 
 ### Changed

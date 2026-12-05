@@ -4,6 +4,17 @@
 Upgrading
 =========
 
+..  _upgrade-1-10-2:
+
+1.10.2
+======
+
+No database changes. Beside nr_llm 0.34, 0.35 and 0.41, every release from
+0.51.1 up to (not including) 2.0 is allowed; 0.55.2 is the newest one tested.
+Updating nr_llm to 0.53 or later installs ``open-telemetry/api``;
+nothing is emitted unless the installation registers an OpenTelemetry SDK.
+Run the database analyzer after updating nr_llm, as for every nr_llm update.
+
 ..  _upgrade-1-10-1:
 
 1.10.1

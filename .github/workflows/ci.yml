@@ -129,6 +129,10 @@ jobs:
             nr-llm: '0.41'
           # The current nr_llm line is tested alongside the retained older lines.
           - php: '8.4'
+            nr-llm: '0.55'
+          - php: '8.5'
+            nr-llm: '0.55'
+          - php: '8.4'
             nr-llm: '0.51'
           - php: '8.5'
             nr-llm: '0.51'
