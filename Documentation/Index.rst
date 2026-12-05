@@ -20,8 +20,7 @@ Skillflow
     webconsulting
 
 :License:
-    This document is published under the
-    `Open Publication License <https://www.opencontent.org/openpub/>`__.
+    This document is published under the Open Publication License.
 
 :Rendered:
     |today|
