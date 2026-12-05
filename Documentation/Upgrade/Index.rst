@@ -4,6 +4,17 @@
 Upgrading
 =========
 
+..  _upgrade-1-10-3:
+
+1.10.3
+======
+
+No database changes and no code changes. nr_llm is allowed from 0.51.1
+with no upper limit (1.10.2 stopped below 2.0), beside 0.34, 0.35 and 0.41;
+0.55.2 is the newest release tested. Composer therefore installs a later
+nr_llm, a 2.x included, without asking for a Skillflow release first: run
+the tests of your project after every nr_llm update.
+
 ..  _upgrade-1-10-2:
 
 1.10.2

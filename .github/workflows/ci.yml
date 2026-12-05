@@ -55,7 +55,10 @@ jobs:
           extensions: ${{ env.PHP_EXTENSIONS }}
           coverage: none
           tools: composer:v2
-      - run: composer validate --strict
+      # nr-llm is required without an upper bound on purpose (>=0.51.1), so
+      # the check for loose constraints is off; --strict still fails on
+      # every other warning.
+      - run: composer validate --strict --no-check-all
       - run: Build/Scripts/runTests.sh -s lint
 
   cgl:

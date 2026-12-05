@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.10.3 — 2026-12-05
+
+### Changed
+
+- nr-llm has no upper limit at all: the constraint is
+  `^0.34 || ^0.35 || ^0.41.3 || >=0.51.1` (1.10.2 stopped below 2.0).
+  Composer installs every later nr-llm, a 2.x included, without a Skillflow
+  release; nothing in Skillflow's code changed. Tested up to 0.55.2.
+- CI: `composer validate --strict --no-check-all`. The check for loose
+  constraints is off because the open nr-llm constraint is intended;
+  `--strict` still fails on every other warning.
+- CI: the tooling contracts no longer name the two rule sets Rector 2.9.3
+  removed (`SetList::NAMING`, `SetList::EARLY_RETURN`).
+
 ## 1.10.2 — 2026-12-05
 
 ### Changed
