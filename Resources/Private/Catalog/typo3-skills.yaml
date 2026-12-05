@@ -897,7 +897,7 @@ skills:
       reviewed: 0
     updated: '2026-10-31'
   legal-impressum:
-    group: ''
+    group: security-operations
     superfeature: false
     audience:
       - site

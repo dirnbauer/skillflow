@@ -12,7 +12,8 @@ declare(strict_types=1);
  * Facts (rewritten): owner, origin, upstream, license, evals, updated.
  * Editorial fields (kept): the groups and every skill's group, superfeature
  * and audience. A skill folder the catalogue does not list yet is appended
- * without a group and reported; a listed skill without a folder is reported
+ * without a group and reported, and the run exits 1 while any skill has no
+ * known group; a listed skill without a folder is reported
  * and kept, so nothing editorial is lost by a refresh against an old checkout.
  *
  * Sources in the repository (github.com/dirnbauer/typo3-skills layout):
@@ -144,4 +145,14 @@ $header = <<<'YAML'
 YAML;
 
 file_put_contents($catalogFile, $header . "\n" . Yaml::dump($catalog, 4, 2, Yaml::DUMP_EMPTY_ARRAY_AS_SEQUENCE));
+
+// Every skill belongs to exactly one group: the skill search counts its skills
+// per group, and a skill without one is counted in the total but in no group
+// (61 skills, groups adding up to 60). The file is written; the run fails.
+$groups = array_keys((array)($catalog['groups'] ?? []));
+$ungrouped = array_keys(array_filter($catalog['skills'], static fn(array $s): bool => !in_array((string)($s['group'] ?? ''), $groups, true)));
+if ($ungrouped !== []) {
+    fwrite(STDERR, sprintf("%d skill(s) without a known group, give each one a group by hand: %s\n", count($ungrouped), implode(', ', $ungrouped)));
+    exit(1);
+}
 printf("%d skills, %d vendored, %d with reviewed evals\n", count($catalog['skills']), count(array_filter($catalog['skills'], static fn(array $s): bool => ($s['origin'] ?? '') === 'vendored')), count(array_filter($catalog['skills'], static fn(array $s): bool => ($s['evals']['reviewed'] ?? 0) > 0)));

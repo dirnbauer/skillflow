@@ -119,7 +119,12 @@ final class SkillCatalogTest extends TestCase
             self::assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2}$/', $facts->updated, $facts->name);
             self::assertSame([], array_diff($facts->audience, array_keys($catalog->audiences)), $facts->name);
         }
-        self::assertSame('', $catalog->skill('legal-impressum')?->group, 'not featured, no topic');
+        // Every skill is in exactly one group, so the group counts add up to the total.
+        foreach ($catalog->skills as $facts) {
+            self::assertArrayHasKey($facts->group, $catalog->groups, $facts->name . ' has no known group');
+        }
+        self::assertSame(count($catalog->skills), array_sum(array_map(static fn($group): int => count($group->skills), $catalog->groups)));
+        self::assertSame('security-operations', $catalog->skill('legal-impressum')?->group);
         $testing = $catalog->skill('typo3-testing');
         self::assertNotNull($testing);
         self::assertSame('Netresearch', $testing->owner);
