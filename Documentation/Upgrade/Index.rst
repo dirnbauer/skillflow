@@ -4,6 +4,15 @@
 Upgrading
 =========
 
+..  _upgrade-1-10-4:
+
+1.10.4
+======
+
+No database changes and no code changes. The Chinese and Hungarian labels of
+the skills search, the detail page and the topic catalog are translated (they
+showed the English text before). Flush the caches after the update.
+
 ..  _upgrade-1-10-3:
 
 1.10.3
