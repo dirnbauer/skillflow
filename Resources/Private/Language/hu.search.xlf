@@ -150,7 +150,7 @@
       </trans-unit>
       <trans-unit id="pack.copy" resname="pack.copy">
         <source>Copy the install command for %s</source>
-        <target state="translated">A(z) %s telepítőparancsának másolása</target>
+        <target state="translated">Másolás: a(z) %s telepítőparancsa</target>
       </trans-unit>
       <trans-unit id="pack.show" resname="pack.show">
         <source>Show the %s skills</source>
@@ -286,7 +286,7 @@
       </trans-unit>
       <trans-unit id="detail.install.copy" resname="detail.install.copy">
         <source>Copy the command</source>
-        <target state="translated">Parancs másolása</target>
+        <target state="translated">Másolás: a parancs</target>
       </trans-unit>
       <trans-unit id="detail.prompt.text" resname="detail.prompt.text">
         <source>Install the agent skill ‘%1$s’ from %2$s: clone the repository, link the whole folder skills/%1$s (not only SKILL.md) into my agent's skills folder, and tell me how to call it.</source>
@@ -298,7 +298,7 @@
       </trans-unit>
       <trans-unit id="detail.prompt.copy" resname="detail.prompt.copy">
         <source>Copy the prompt</source>
-        <target state="translated">Prompt másolása</target>
+        <target state="translated">Másolás: a prompt</target>
       </trans-unit>
       <trans-unit id="detail.url.note" resname="detail.url.note">
         <source>Pasting the raw SKILL.md URL into a chat gives the model only that text, without the scripts and references of the folder.</source>

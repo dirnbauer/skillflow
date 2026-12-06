@@ -80,6 +80,9 @@ final class SkillDocumentFields
      * (stringEdgeNgram), and name plus description as word prefixes from
      * three letters (textEdgeNgram). "up" finds typo3-upgrade-run, "acces"
      * finds typo3-accessibility; the stemmed text fields find neither.
+     * The topic title also goes into keywords, a text field of the core's
+     * language: a two-character Chinese word ("迁移") is shorter than the
+     * three-letter prefixes and is found there.
      *
      * @param array<string, mixed> $record
      * @return array<string, list<string>>
@@ -103,6 +106,10 @@ final class SkillDocumentFields
         }
         if ($prefix !== []) {
             $fields['skillPrefix_textEdgeNgramM'] = $prefix;
+        }
+        $topic = $this->normalizeScalar($groupTitle);
+        if ($topic !== null) {
+            $fields['keywords'] = [$topic];
         }
 
         return $fields;

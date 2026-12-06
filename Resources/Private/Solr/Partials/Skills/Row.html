@@ -14,7 +14,8 @@
 <li class="sf-row{f:if(condition: '{document.skillSuperfeature_intS} == 1', then: ' sf-row--feature')}" data-skillflow-result="">
     <span class="sf-row__rank" aria-hidden="true">{rank}</span>
     <div class="sf-row__main">
-        <h3 class="sf-row__title">
+        <f:comment>Name, description and snippet come from the skill's SKILL.md, which is written in English and not translated: lang="en" marks them on every page language (WCAG 3.1.2).</f:comment>
+        <h3 class="sf-row__title" lang="en">
             <f:if condition="{document.url}">
                 <f:then><a class="sf-row__link" href="{document.url}" data-skillflow-result-link=""><sf:search.highlight text="{document.title}" query="{query}" /></a></f:then>
                 <f:else><sf:search.highlight text="{document.title}" query="{query}" /></f:else>
@@ -29,12 +30,12 @@
             </f:if>
         </p>
         <f:if condition="{document.description}">
-            <p class="sf-row__description"><sf:search.highlight text="{document.description}" query="{query}" maxLength="190" /></p>
+            <p class="sf-row__description" lang="en"><sf:search.highlight text="{document.description}" query="{query}" maxLength="190" /></p>
         </f:if>
         <f:if condition="{query}">
             <f:variable name="snippet" value="{sf:search.snippet(resultSet: resultSet, document: document, query: query, exceptIn: '{document.title} {document.description}')}" />
             <f:if condition="{snippet}">
-                <p class="sf-row__snippet"><span class="sf-row__snippet-label"><f:translate key="{ll}row.snippet" /></span> <f:format.raw>{snippet}</f:format.raw></p>
+                <p class="sf-row__snippet"><span class="sf-row__snippet-label"><f:translate key="{ll}row.snippet" /></span> <span lang="en"><f:format.raw>{snippet}</f:format.raw></span></p>
             </f:if>
         </f:if>
     </div>

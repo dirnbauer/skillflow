@@ -146,8 +146,15 @@ final class SkillDocumentFieldsTest extends TestCase
         self::assertSame([
             'skillWords_stringEdgeNgramM' => ['typo3', 'upgrade', 'run'],
             'skillPrefix_textEdgeNgramM' => ['typo3 upgrade run', 'Upgrades a site.', 'Proven site upgrade'],
+            'keywords' => ['Proven site upgrade'],
         ], $this->fields->searchFields(['name' => 'typo3-upgrade-run', 'description' => ' Upgrades a site. '], 'Proven site upgrade'));
         self::assertSame([], $this->fields->searchFields([]));
+    }
+
+    public function testTopicTitleIsAKeywordSoShortChineseWordsMatch(): void
+    {
+        self::assertSame(['升级规划与迁移'], $this->fields->searchFields(['name' => 'typo3-upgrade-run'], ' 升级规划与迁移 ')['keywords'] ?? null);
+        self::assertArrayNotHasKey('keywords', $this->fields->searchFields(['name' => 'typo3-upgrade-run'], ''));
     }
 
     public function testCatalogFieldsCarryTopicPublisherEvalsAndDay(): void

@@ -39,9 +39,9 @@
                             <span class="sf-skill__chip sf-skill__chip--feature"><f:render partial="Skills/Icon" arguments="{name: 'sparkles'}" /><f:translate key="{ll}badge.superfeature" /></span>
                         </f:if>
                     </p>
-                    <h1 class="sf-skill__title" id="sf-skill-title-{skill.uid}">{skill.name}</h1>
+                    <h1 class="sf-skill__title" id="sf-skill-title-{skill.uid}" lang="en">{skill.name}</h1>
                     <f:if condition="{skill.description}">
-                        <p class="sf-skill__lead">{skill.description}</p>
+                        <p class="sf-skill__lead" lang="en">{skill.description}</p>
                     </f:if>
                     <ul class="sf-skill__badges" role="list" aria-label="{f:translate(key: '{ll}detail.facts')}">
                         <f:if condition="{facts.owner}"><li class="sf-skill__badge"><f:translate key="{ll}row.by" arguments="{0: facts.owner}" /></li></f:if>
@@ -106,7 +106,7 @@
 
                         <section class="sf-doc-section" aria-labelledby="sf-doc-title-{skill.uid}">
                             <h2 class="sf-doc-section__title" id="sf-doc-title-{skill.uid}"><f:translate key="{ll}detail.body" /></h2>
-                            <div class="sf-doc" id="sf-doc-{skill.uid}" data-skillflow-collapsible="" data-skillflow-more="{f:translate(key: '{ll}detail.more')}" data-skillflow-less="{f:translate(key: '{ll}detail.less')}">
+                            <div class="sf-doc" id="sf-doc-{skill.uid}" lang="en" data-skillflow-collapsible="" data-skillflow-more="{f:translate(key: '{ll}detail.more')}" data-skillflow-less="{f:translate(key: '{ll}detail.less')}">
                                 <f:comment>The skill title above is the page's h1; the body's headings start at h2. Relative links point to other skills' pages or the source repository.</f:comment>
                                 <sf:markdown source="{skill.body}" headingOffset="1" links="{links}" />
                             </div>
@@ -123,8 +123,8 @@
                                 <ul class="sf-related__list" role="list">
                                     <f:for each="{related}" as="other">
                                         <li class="sf-related__card">
-                                            <a class="sf-related__link" href="{other.url}">{other.name}</a>
-                                            <p class="sf-related__text"><sf:search.highlight text="{other.description}" maxLength="150" /></p>
+                                            <a class="sf-related__link" href="{other.url}" lang="en">{other.name}</a>
+                                            <p class="sf-related__text" lang="en"><sf:search.highlight text="{other.description}" maxLength="150" /></p>
                                         </li>
                                     </f:for>
                                 </ul>
