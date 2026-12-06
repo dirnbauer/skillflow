@@ -1,6 +1,6 @@
 # Skillflow
 
-Skillflow runs [nr_llm](https://github.com/netresearch/t3x-nr-llm)-managed
+Skillflow runs [nr_llm](https://github.com/lufox-digital/t3x-nr-llm)-managed
 skills in TYPO3 page and workspace review workflows. nr_llm owns skill
 sources, imports, activation and lifecycle state; Skillflow stores the
 assignments (pages, backend users, workspace stages), executes skills against
@@ -22,8 +22,11 @@ records, keeps the run reports and exposes active skills in a Solr catalogue.
 
 ## Install
 
+Skillflow is not on Packagist; Composer installs it from its GitHub repository:
+
 ```bash
-composer require webconsulting/skillflow
+composer config repositories.skillflow vcs https://github.com/dirnbauer/skillflow.git
+composer require webconsulting/skillflow:^1.10
 vendor/bin/typo3 extension:setup
 vendor/bin/typo3 cache:flush
 ```

@@ -7,7 +7,8 @@ Installation
 ..  code-block:: bash
     :caption: Install with Composer
 
-    composer require webconsulting/skillflow
+    composer config repositories.skillflow vcs https://github.com/dirnbauer/skillflow.git
+    composer require webconsulting/skillflow:^1.10
     vendor/bin/typo3 extension:setup
     vendor/bin/typo3 cache:flush
 
