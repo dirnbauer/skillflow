@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
  * WCAG 2.5.3 (label in name): a copy button shows "Copy" and is named
  * "Copy the install command for …". The name has to contain the shown word as
  * a word: Hungarian showed "Másolás" and was named "… másolása" (axe
- * label-content-name-mismatch, QA crawl of 2026-12-05).
+ * label-content-name-mismatch, found by a crawl of the lab's sites on 2026-12-05).
  */
 final class CopyLabelInNameTest extends TestCase
 {
