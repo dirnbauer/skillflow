@@ -23,3 +23,4 @@ composer.lock
 # Created by the TYPO3 composer plugin when installing dev deps in the extension root
 /public/
 /var/
+/.ddev/.env.typo3-solr
