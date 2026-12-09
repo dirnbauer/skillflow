@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.10.4 — 2026-12-09
+
+### Added
+
+- Chinese (`zh`) and Hungarian (`hu`) translations for all 130 units of the skills search and topic catalog (`zh/hu.search.xlf`, `zh/hu.catalog.xlf`).
+
+### Fixed
+
+- Skill search matches two-character Chinese words and marks untranslated skill texts as English; every skill catalog entry requires a group.
+- Updated licence, CC-BY-4.0 documentation licence, third-party notices, and non-Packagist installation instructions.
+
 ## 1.10.3 — 2026-12-05
 
 ### Changed
