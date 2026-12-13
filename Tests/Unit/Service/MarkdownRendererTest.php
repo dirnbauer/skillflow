@@ -13,6 +13,21 @@ final class MarkdownRendererTest extends TestCase
 {
     private const string DOCUMENT = "# Title\n\nIntro\n\n## Section\n\n###### Deepest\n\nSetext\n======\n";
 
+    public function testLocalHeadingLinksResolveAcrossFormattingAndRepeatedTitles(): void
+    {
+        $renderer = new MarkdownRenderer();
+        $document = "[Go](#2-installation) [Again](#2-installation-1) [Host](#main-content)\n\n"
+            . "## 2. **Installation**\n\n## 2. Installation\n\n## Unlinked";
+        $html = $renderer->toHtml($document, 1);
+        foreach (['2-installation', '2-installation-1'] as $slug) {
+            self::assertStringContainsString('href="#sf-section-' . $slug . '"', $html);
+            self::assertSame(1, substr_count($html, '<h3 id="sf-section-' . $slug . '">'));
+        }
+        self::assertStringContainsString('href="#main-content"', $html);
+        self::assertStringContainsString('<h3>Unlinked</h3>', $html);
+        self::assertSame($html, $renderer->toHtml($document, 1));
+    }
+
     public function testTaskCheckboxesUseOnlyTheirOwnParagraphAsAnEscapedName(): void
     {
         $html = new MarkdownRenderer()->toHtml("- [ ] Check **links** & \"quotes\"\n  - [x] Run `tests`\n");

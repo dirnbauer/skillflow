@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- Follow Markdown links to sections within the same skill, including numbered headings and repeated titles.
 - Markdown checkboxes now take their accessible name from the task text. Each nested task has its own name.
 - Keyboard users can scroll wide tables and code samples on skill pages. Focusing a control in a collapsed guide opens the guide so the focus stays visible.
 

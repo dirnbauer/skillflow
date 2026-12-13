@@ -187,8 +187,14 @@
     });
     // A link to a heading inside the cut part opens it first.
     const openFor = () => {
-      const target = window.location.hash && doc.querySelector(window.location.hash.replace(/[^#\w-]/g, ''));
-      if (target && doc.classList.contains('sf-doc--collapsed')) {
+      let id;
+      try {
+        id = decodeURIComponent(window.location.hash.slice(1));
+      } catch {
+        return;
+      }
+      const target = id && document.getElementById(id);
+      if (target && doc.contains(target) && doc.classList.contains('sf-doc--collapsed')) {
         button.click();
         target.scrollIntoView();
       }

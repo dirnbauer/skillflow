@@ -8,10 +8,13 @@ use League\CommonMark\Environment\EnvironmentInterface;
 use League\CommonMark\Extension\CommonMark\Node\Block\Heading;
 use League\CommonMark\Extension\CommonMark\Node\Inline\AbstractWebResource;
 use League\CommonMark\Extension\CommonMark\Node\Inline\Image;
+use League\CommonMark\Extension\CommonMark\Node\Inline\Link;
 use League\CommonMark\Extension\TaskList\TaskListItemMarker;
 use League\CommonMark\GithubFlavoredMarkdownConverter;
 use League\CommonMark\Node\Node;
 use League\CommonMark\Node\StringContainerHelper;
+use League\CommonMark\Normalizer\SlugNormalizer;
+use League\CommonMark\Normalizer\UniqueSlugNormalizer;
 use League\CommonMark\Parser\MarkdownParser;
 use League\CommonMark\Renderer\HtmlRenderer;
 
@@ -49,6 +52,9 @@ final class MarkdownRenderer
 
         $document = $this->getParser()->parse($markdown);
         $webResources = [];
+        $headings = [];
+        $fragments = [];
+        $slugs = new UniqueSlugNormalizer(new SlugNormalizer());
         foreach ($document->iterator() as $node) {
             if ($node instanceof TaskListItemMarker && $node->parent() !== null) {
                 // GitHub task markers precede their text in the first paragraph.
@@ -56,8 +62,14 @@ final class MarkdownRenderer
                 $label = trim(StringContainerHelper::getChildText($node->parent()));
                 $node->data->set('attributes/aria-label', $label !== '' ? $label : 'Task');
             }
-            if ($headingOffset > 0 && $node instanceof Heading) {
-                $node->setLevel(min(self::MAX_HEADING_LEVEL, $node->getLevel() + $headingOffset));
+            if ($node instanceof Heading) {
+                if ($headingOffset > 0) {
+                    $node->setLevel(min(self::MAX_HEADING_LEVEL, $node->getLevel() + $headingOffset));
+                }
+                $headings[$slugs->normalize(StringContainerHelper::getChildText($node))] = $node;
+            }
+            if ($node instanceof Link && str_starts_with($node->getUrl(), '#')) {
+                $fragments[] = $node;
             }
             if ($links !== null && $node instanceof AbstractWebResource) {
                 $webResources[] = $node;
@@ -65,6 +77,15 @@ final class MarkdownRenderer
         }
         if ($links !== null) {
             $this->resolveRelativeLinks($webResources, $links);
+        }
+        // Only link headings referenced by this document. Keep host-page
+        // anchors intact and isolate Markdown IDs from the site's own IDs.
+        foreach ($fragments as $link) {
+            $slug = rawurldecode(substr($link->getUrl(), 1));
+            if ($slug !== '' && isset($headings[$slug])) {
+                $headings[$slug]->data->set('attributes/id', 'sf-section-' . $slug);
+                $link->setUrl('#sf-section-' . $slug);
+            }
         }
 
         return (string)$this->getRenderer()->renderDocument($document);
