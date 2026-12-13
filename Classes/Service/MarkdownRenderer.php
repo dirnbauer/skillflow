@@ -8,8 +8,10 @@ use League\CommonMark\Environment\EnvironmentInterface;
 use League\CommonMark\Extension\CommonMark\Node\Block\Heading;
 use League\CommonMark\Extension\CommonMark\Node\Inline\AbstractWebResource;
 use League\CommonMark\Extension\CommonMark\Node\Inline\Image;
+use League\CommonMark\Extension\TaskList\TaskListItemMarker;
 use League\CommonMark\GithubFlavoredMarkdownConverter;
 use League\CommonMark\Node\Node;
+use League\CommonMark\Node\StringContainerHelper;
 use League\CommonMark\Parser\MarkdownParser;
 use League\CommonMark\Renderer\HtmlRenderer;
 
@@ -48,6 +50,12 @@ final class MarkdownRenderer
         $document = $this->getParser()->parse($markdown);
         $webResources = [];
         foreach ($document->iterator() as $node) {
+            if ($node instanceof TaskListItemMarker && $node->parent() !== null) {
+                // GitHub task markers precede their text in the first paragraph.
+                // Use that paragraph alone so nested tasks keep separate names.
+                $label = trim(StringContainerHelper::getChildText($node->parent()));
+                $node->data->set('attributes/aria-label', $label !== '' ? $label : 'Task');
+            }
             if ($headingOffset > 0 && $node instanceof Heading) {
                 $node->setLevel(min(self::MAX_HEADING_LEVEL, $node->getLevel() + $headingOffset));
             }

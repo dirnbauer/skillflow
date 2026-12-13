@@ -130,6 +130,30 @@
   }
   applyAgent(stored);
 
+  // Markdown tables and code samples scroll horizontally on small screens.
+  // Keep the focus position when zoom or a resize makes the content fit.
+  const frames = page.querySelectorAll('.sf-doc table, .sf-doc pre');
+  const syncFrame = (frame) => {
+    if (frame.scrollWidth > frame.clientWidth + 1) {
+      frame.tabIndex = 0;
+    } else if (document.activeElement === frame) {
+      frame.tabIndex = -1;
+    } else {
+      frame.removeAttribute('tabindex');
+    }
+  };
+  const syncFrames = () => frames.forEach(syncFrame);
+  if (frames.length) {
+    syncFrames();
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver((entries) => entries.forEach(({ target }) => syncFrame(target)));
+      frames.forEach((frame) => observer.observe(frame));
+    } else {
+      window.addEventListener('resize', syncFrames);
+    }
+    document.fonts?.ready.then(syncFrames);
+  }
+
   // ----- Show more -----------------------------------------------------------------
   page.querySelectorAll('[data-skillflow-collapsible]').forEach((doc) => {
     // Only cut what is clearly longer than the cut itself.
@@ -144,6 +168,14 @@
     button.textContent = doc.dataset.skillflowMore || 'Show more';
     doc.classList.add('sf-doc--collapsed');
     doc.after(button);
+    // Tab can reach a link or table beyond the clipped preview. Reveal the
+    // document before the browser scrolls the focused control into view.
+    doc.addEventListener('focusin', (event) => {
+      if (doc.classList.contains('sf-doc--collapsed')) {
+        button.click();
+        event.target.scrollIntoView({ block: 'nearest' });
+      }
+    });
     button.addEventListener('click', () => {
       const expand = doc.classList.contains('sf-doc--collapsed');
       doc.classList.toggle('sf-doc--collapsed', !expand);

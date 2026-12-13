@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.10.5 — 2026-12-13
+
+### Fixed
+
+- Markdown checkboxes now take their accessible name from the task text. Each nested task has its own name.
+- Keyboard users can scroll wide tables and code samples on skill pages. Focusing a control in a collapsed guide opens the guide so the focus stays visible.
+
 ## 1.10.4 — 2026-12-09
 
 ### Added

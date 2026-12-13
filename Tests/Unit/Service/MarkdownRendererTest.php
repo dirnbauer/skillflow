@@ -13,6 +13,17 @@ final class MarkdownRendererTest extends TestCase
 {
     private const string DOCUMENT = "# Title\n\nIntro\n\n## Section\n\n###### Deepest\n\nSetext\n======\n";
 
+    public function testTaskCheckboxesUseOnlyTheirOwnParagraphAsAnEscapedName(): void
+    {
+        $html = new MarkdownRenderer()->toHtml("- [ ] Check **links** & \"quotes\"\n  - [x] Run `tests`\n");
+
+        self::assertStringContainsString('aria-label="Check links &amp; &quot;quotes&quot;"', $html);
+        self::assertStringContainsString('aria-label="Run tests"', $html);
+        self::assertSame(2, substr_count($html, 'type="checkbox"'));
+        self::assertSame(2, substr_count($html, 'disabled'));
+        self::assertSame(1, substr_count($html, 'checked'));
+    }
+
     public function testWithoutOffsetTheHeadingsKeepTheirLevels(): void
     {
         $html = new MarkdownRenderer()->toHtml(self::DOCUMENT);
