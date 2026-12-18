@@ -28,6 +28,12 @@
       <trans-unit id="group.content-modelling.description" resname="group.content-modelling.description">
         <source>Content types in YAML, safe imports and translations, news tagged in bulk.</source>
       </trans-unit>
+      <trans-unit id="group.writing" resname="group.writing">
+        <source>Writing and editing</source>
+      </trans-unit>
+      <trans-unit id="group.writing.description" resname="group.writing.description">
+        <source>Edit copy, prepare event listings, reports and minutes, and create pages with Desiderio.</source>
+      </trans-unit>
       <trans-unit id="group.editor-experience" resname="group.editor-experience">
         <source>Editor experience</source>
       </trans-unit>

@@ -106,8 +106,11 @@ final class SkillCatalogTest extends TestCase
         self::assertNotNull($catalog);
 
         self::assertTrue($catalog->covers('https://github.com/dirnbauer/typo3-skills.git'));
-        self::assertCount(12, $catalog->groups);
-        self::assertCount(61, $catalog->skills);
+        self::assertCount(13, $catalog->groups);
+        self::assertCount(69, $catalog->skills);
+        self::assertCount(8, $catalog->groups['writing']->skills);
+        self::assertSame('writing', $catalog->skill('typo3-desiderio-content')?->group);
+        self::assertSame('writing', $catalog->skill('typo3-copyedit-news')?->group);
         self::assertCount(10, array_filter($catalog->skills, static fn(SkillFacts $facts): bool => $facts->superfeature));
         self::assertCount(20, array_filter($catalog->skills, static fn(SkillFacts $facts): bool => $facts->isVendored()));
         foreach ($catalog->groups as $group) {

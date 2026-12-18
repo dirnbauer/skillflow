@@ -36,6 +36,14 @@
         <source>Content types in YAML, safe imports and translations, news tagged in bulk.</source>
         <target state="translated">用 YAML 定义内容类型，安全地导入和翻译，批量为新闻打标签。</target>
       </trans-unit>
+      <trans-unit id="group.writing" resname="group.writing">
+        <source>Writing and editing</source>
+        <target state="translated">写作与编辑</target>
+      </trans-unit>
+      <trans-unit id="group.writing.description" resname="group.writing.description">
+        <source>Edit copy, prepare event listings, reports and minutes, and create pages with Desiderio.</source>
+        <target state="translated">编辑文案，编写活动预告、报告和会议纪要，并使用 Desiderio 创建页面。</target>
+      </trans-unit>
       <trans-unit id="group.editor-experience" resname="group.editor-experience">
         <source>Editor experience</source>
         <target state="translated">编辑体验</target>

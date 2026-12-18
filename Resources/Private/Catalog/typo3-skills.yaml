@@ -63,6 +63,10 @@ groups:
     title: 'LLL:EXT:skillflow/Resources/Private/Language/catalog.xlf:group.content-modelling'
     description: 'LLL:EXT:skillflow/Resources/Private/Language/catalog.xlf:group.content-modelling.description'
     page: content-modelling
+  writing:
+    title: 'LLL:EXT:skillflow/Resources/Private/Language/catalog.xlf:group.writing'
+    description: 'LLL:EXT:skillflow/Resources/Private/Language/catalog.xlf:group.writing.description'
+    page: ''
   editor-experience:
     title: 'LLL:EXT:skillflow/Resources/Private/Language/catalog.xlf:group.editor-experience'
     description: 'LLL:EXT:skillflow/Resources/Private/Language/catalog.xlf:group.editor-experience.description'
@@ -346,6 +350,110 @@ skills:
       cases: 17
       reviewed: 0
     updated: '2026-10-31'
+  typo3-copyedit-news:
+    group: writing
+    superfeature: false
+    audience:
+      - site
+    owner: webconsulting
+    origin: maintained
+    upstream: ''
+    license: ''
+    evals:
+      cases: 6
+      reviewed: 0
+    updated: '2026-12-18'
+  typo3-copyedit-document:
+    group: writing
+    superfeature: false
+    audience:
+      - site
+    owner: webconsulting
+    origin: maintained
+    upstream: ''
+    license: ''
+    evals:
+      cases: 6
+      reviewed: 0
+    updated: '2026-12-18'
+  typo3-copyedit-website:
+    group: writing
+    superfeature: false
+    audience:
+      - site
+    owner: webconsulting
+    origin: maintained
+    upstream: ''
+    license: ''
+    evals:
+      cases: 6
+      reviewed: 0
+    updated: '2026-12-18'
+  typo3-event-entry:
+    group: writing
+    superfeature: false
+    audience:
+      - site
+    owner: webconsulting
+    origin: maintained
+    upstream: ''
+    license: ''
+    evals:
+      cases: 6
+      reviewed: 0
+    updated: '2026-12-18'
+  typo3-event-report:
+    group: writing
+    superfeature: false
+    audience:
+      - site
+    owner: webconsulting
+    origin: maintained
+    upstream: ''
+    license: ''
+    evals:
+      cases: 6
+      reviewed: 0
+    updated: '2026-12-18'
+  typo3-meeting-minutes:
+    group: writing
+    superfeature: false
+    audience:
+      - site
+    owner: webconsulting
+    origin: maintained
+    upstream: ''
+    license: ''
+    evals:
+      cases: 6
+      reviewed: 0
+    updated: '2026-12-18'
+  typo3-unit-report:
+    group: writing
+    superfeature: false
+    audience:
+      - site
+    owner: webconsulting
+    origin: maintained
+    upstream: ''
+    license: ''
+    evals:
+      cases: 6
+      reviewed: 0
+    updated: '2026-12-18'
+  typo3-desiderio-content:
+    group: writing
+    superfeature: false
+    audience:
+      - site
+    owner: webconsulting
+    origin: maintained
+    upstream: ''
+    license: ''
+    evals:
+      cases: 6
+      reviewed: 0
+    updated: '2026-12-18'
   typo3-visual-editor:
     group: editor-experience
     superfeature: true
