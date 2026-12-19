@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.9 — 2026-12-19
+
+### Changed
+
+- The skill catalogue's last-change dates follow typo3-skills e01ccc0, which credits every skill's author and the work it adapts. Owners, origins, upstreams and licences are unchanged.
+
 ## 1.10.8 — 2026-12-19
 
 ### Changed

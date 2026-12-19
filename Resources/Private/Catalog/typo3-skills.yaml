@@ -125,7 +125,7 @@ skills:
     evals:
       cases: 14
       reviewed: 1
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-upgrade-baseline:
     group: proven-site-upgrade
     superfeature: false
@@ -138,7 +138,7 @@ skills:
     evals:
       cases: 9
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-upgrade-closure:
     group: proven-site-upgrade
     superfeature: false
@@ -151,7 +151,7 @@ skills:
     evals:
       cases: 19
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-upgrade-effort-model:
     group: upgrade-planning
     superfeature: false
@@ -190,7 +190,7 @@ skills:
     evals:
       cases: 13
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-upgrade-retrospective:
     group: upgrade-planning
     superfeature: false
@@ -203,7 +203,7 @@ skills:
     evals:
       cases: 9
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-extension-upgrade:
     group: code-migration
     superfeature: false
@@ -229,7 +229,7 @@ skills:
     evals:
       cases: 10
       reviewed: 8
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-fractor:
     group: code-migration
     superfeature: false
@@ -242,7 +242,7 @@ skills:
     evals:
       cases: 9
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-batch:
     group: code-migration
     superfeature: false
@@ -255,7 +255,7 @@ skills:
     evals:
       cases: 9
       reviewed: 8
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   php-modernization:
     group: code-migration
     superfeature: false
@@ -282,7 +282,7 @@ skills:
     evals:
       cases: 12
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-datahandler:
     group: content-modelling
     superfeature: false
@@ -296,7 +296,7 @@ skills:
     evals:
       cases: 6
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-translations:
     group: content-modelling
     superfeature: false
@@ -310,7 +310,7 @@ skills:
     evals:
       cases: 6
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-news-tags:
     group: content-modelling
     superfeature: false
@@ -323,7 +323,7 @@ skills:
     evals:
       cases: 9
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-powermail:
     group: content-modelling
     superfeature: false
@@ -336,7 +336,7 @@ skills:
     evals:
       cases: 13
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-jev:
     group: content-modelling
     superfeature: false
@@ -453,7 +453,7 @@ skills:
     evals:
       cases: 6
       reviewed: 0
-    updated: '2026-12-18'
+    updated: '2026-12-19'
   typo3-visual-editor:
     group: editor-experience
     superfeature: true
@@ -466,7 +466,7 @@ skills:
     evals:
       cases: 8
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-workspaces:
     group: editor-experience
     superfeature: false
@@ -480,7 +480,7 @@ skills:
     evals:
       cases: 7
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-records-list-types:
     group: editor-experience
     superfeature: true
@@ -494,7 +494,7 @@ skills:
     evals:
       cases: 8
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-ckeditor5:
     group: editor-experience
     superfeature: false
@@ -521,7 +521,7 @@ skills:
     evals:
       cases: 7
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-design-system-page:
     group: design-system
     superfeature: true
@@ -534,7 +534,7 @@ skills:
     evals:
       cases: 12
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-vite:
     group: design-system
     superfeature: false
@@ -560,7 +560,7 @@ skills:
     evals:
       cases: 8
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   web-design-guidelines:
     group: design-system
     superfeature: false
@@ -599,7 +599,7 @@ skills:
     evals:
       cases: 6
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-v14-reference:
     group: v14-development
     superfeature: false
@@ -613,7 +613,7 @@ skills:
     evals:
       cases: 12
       reviewed: 10
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-typoscript-ref:
     group: v14-development
     superfeature: false
@@ -639,7 +639,7 @@ skills:
     evals:
       cases: 7
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-ddev:
     group: v14-development
     superfeature: false
@@ -681,7 +681,7 @@ skills:
     evals:
       cases: 9
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-accessibility:
     group: accessibility
     superfeature: false
@@ -695,7 +695,7 @@ skills:
     evals:
       cases: 8
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-a11y:
     group: accessibility
     superfeature: false
@@ -722,7 +722,7 @@ skills:
     evals:
       cases: 8
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-structured-data:
     group: search-seo-agents
     superfeature: true
@@ -735,7 +735,7 @@ skills:
     evals:
       cases: 13
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-solr:
     group: search-seo-agents
     superfeature: false
@@ -748,7 +748,7 @@ skills:
     evals:
       cases: 9
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-webmcp:
     group: search-seo-agents
     superfeature: true
@@ -761,7 +761,7 @@ skills:
     evals:
       cases: 14
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-security:
     group: security-operations
     superfeature: false
@@ -775,7 +775,7 @@ skills:
     evals:
       cases: 10
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-backend-rights:
     group: security-operations
     superfeature: true
@@ -788,7 +788,7 @@ skills:
     evals:
       cases: 26
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-scheduler-jobs:
     group: security-operations
     superfeature: false
@@ -801,7 +801,7 @@ skills:
     evals:
       cases: 15
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-site-conformance:
     group: security-operations
     superfeature: false
@@ -841,7 +841,7 @@ skills:
     evals:
       cases: 7
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-testing:
     group: testing-quality
     superfeature: false
@@ -869,7 +869,7 @@ skills:
     evals:
       cases: 21
       reviewed: 0
-    updated: '2026-11-01'
+    updated: '2026-12-19'
   typo3-conformance:
     group: testing-quality
     superfeature: false
@@ -922,7 +922,7 @@ skills:
     evals:
       cases: 7
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-docs:
     group: release-open-source
     superfeature: false
@@ -976,7 +976,7 @@ skills:
     evals:
       cases: 6
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   webconsulting-create-documentation:
     group: release-open-source
     superfeature: false
@@ -990,7 +990,7 @@ skills:
     evals:
       cases: 8
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-idea-extension-blog:
     group: release-open-source
     superfeature: false
@@ -1003,7 +1003,7 @@ skills:
     evals:
       cases: 8
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   legal-impressum:
     group: security-operations
     superfeature: false
@@ -1016,4 +1016,4 @@ skills:
     evals:
       cases: 9
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
