@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.8 — 2026-12-19
+
+### Changed
+
+- The skill catalogue names the **TYPO3 Association** as the publisher of the seven writing skills adapted from the TYPO3 Content and Marketing Guide, and links each prompt in the guide repository. The facts follow typo3-skills dcfa6ca.
+
 ## 1.10.7 — 2026-12-19
 
 ### Changed

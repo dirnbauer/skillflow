@@ -355,92 +355,92 @@ skills:
     superfeature: false
     audience:
       - site
-    owner: webconsulting
+    owner: 'TYPO3 Association'
     origin: maintained
-    upstream: ''
+    upstream: 'https://github.com/TYPO3-Documentation/TYPO3CMS-Guide-ContentAndMarketing/blob/main/Documentation/Content/AiAssistedWriting/CopyeditArticle.rst'
     license: ''
     evals:
       cases: 6
       reviewed: 0
-    updated: '2026-12-18'
+    updated: '2026-12-19'
   typo3-copyedit-document:
     group: writing
     superfeature: false
     audience:
       - site
-    owner: webconsulting
+    owner: 'TYPO3 Association'
     origin: maintained
-    upstream: ''
+    upstream: 'https://github.com/TYPO3-Documentation/TYPO3CMS-Guide-ContentAndMarketing/blob/main/Documentation/Content/AiAssistedWriting/CopyeditDocument.rst'
     license: ''
     evals:
       cases: 6
       reviewed: 0
-    updated: '2026-12-18'
+    updated: '2026-12-19'
   typo3-copyedit-website:
     group: writing
     superfeature: false
     audience:
       - site
-    owner: webconsulting
+    owner: 'TYPO3 Association'
     origin: maintained
-    upstream: ''
+    upstream: 'https://github.com/TYPO3-Documentation/TYPO3CMS-Guide-ContentAndMarketing/blob/main/Documentation/Content/AiAssistedWriting/CopyeditWebsiteContent.rst'
     license: ''
     evals:
       cases: 6
       reviewed: 0
-    updated: '2026-12-18'
+    updated: '2026-12-19'
   typo3-event-entry:
     group: writing
     superfeature: false
     audience:
       - site
-    owner: webconsulting
+    owner: 'TYPO3 Association'
     origin: maintained
-    upstream: ''
+    upstream: 'https://github.com/TYPO3-Documentation/TYPO3CMS-Guide-ContentAndMarketing/blob/main/Documentation/Content/AiAssistedWriting/EventEntries.rst'
     license: ''
     evals:
       cases: 6
       reviewed: 0
-    updated: '2026-12-18'
+    updated: '2026-12-19'
   typo3-event-report:
     group: writing
     superfeature: false
     audience:
       - site
-    owner: webconsulting
+    owner: 'TYPO3 Association'
     origin: maintained
-    upstream: ''
+    upstream: 'https://github.com/TYPO3-Documentation/TYPO3CMS-Guide-ContentAndMarketing/blob/main/Documentation/Content/AiAssistedWriting/EventReport.rst'
     license: ''
     evals:
       cases: 6
       reviewed: 0
-    updated: '2026-12-18'
+    updated: '2026-12-19'
   typo3-meeting-minutes:
     group: writing
     superfeature: false
     audience:
       - site
-    owner: webconsulting
+    owner: 'TYPO3 Association'
     origin: maintained
-    upstream: ''
+    upstream: 'https://github.com/TYPO3-Documentation/TYPO3CMS-Guide-ContentAndMarketing/blob/main/Documentation/Content/AiAssistedWriting/MeetingMinutes.rst'
     license: ''
     evals:
       cases: 6
       reviewed: 0
-    updated: '2026-12-18'
+    updated: '2026-12-19'
   typo3-unit-report:
     group: writing
     superfeature: false
     audience:
       - site
-    owner: webconsulting
+    owner: 'TYPO3 Association'
     origin: maintained
-    upstream: ''
+    upstream: 'https://github.com/TYPO3-Documentation/TYPO3CMS-Guide-ContentAndMarketing/blob/main/Documentation/Content/AiAssistedWriting/UnitReport.rst'
     license: ''
     evals:
       cases: 6
       reviewed: 0
-    updated: '2026-12-18'
+    updated: '2026-12-19'
   typo3-desiderio-content:
     group: writing
     superfeature: false
