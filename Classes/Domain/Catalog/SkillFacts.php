@@ -23,7 +23,7 @@ final readonly class SkillFacts
         /** One of the collection's showcase skills */
         public bool $superfeature,
         public array $audience,
-        /** Who publishes the skill ("webconsulting", "Netresearch" …) */
+        /** Who publishes the skill ("webconsulting", "Lufox" …) */
         public string $owner,
         /** maintained: the collection maintains it; vendored: copied unchanged from upstream */
         public string $origin,

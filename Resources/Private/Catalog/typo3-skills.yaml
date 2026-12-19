@@ -110,9 +110,9 @@ skills:
     upstream: ''
     license: ''
     evals:
-      cases: 94
+      cases: 93
       reviewed: 25
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-upgrade-intake:
     group: proven-site-upgrade
     superfeature: false
@@ -136,7 +136,7 @@ skills:
     upstream: ''
     license: ''
     evals:
-      cases: 10
+      cases: 9
       reviewed: 0
     updated: '2026-10-31'
   typo3-upgrade-closure:
@@ -157,27 +157,27 @@ skills:
     superfeature: false
     audience:
       - site
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/typo3-upgrade-effort-model-skill'
+    upstream: 'https://github.com/lufox-digital/typo3-upgrade-effort-model-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
       cases: 0
       reviewed: 0
-    updated: '2026-09-27'
+    updated: '2026-12-19'
   typo3-project-upgrade:
     group: upgrade-planning
     superfeature: false
     audience:
       - site
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/typo3-project-upgrade-skill'
+    upstream: 'https://github.com/lufox-digital/typo3-project-upgrade-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
       cases: 20
       reviewed: 0
-    updated: '2026-09-27'
+    updated: '2026-12-19'
   typo3-upgrade-migration:
     group: upgrade-planning
     superfeature: false
@@ -209,14 +209,14 @@ skills:
     superfeature: false
     audience:
       - extension
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/typo3-extension-upgrade-skill'
+    upstream: 'https://github.com/lufox-digital/typo3-extension-upgrade-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
       cases: 0
       reviewed: 0
-    updated: '2026-10-07'
+    updated: '2026-12-19'
   typo3-rector:
     group: code-migration
     superfeature: false
@@ -261,14 +261,14 @@ skills:
     superfeature: false
     audience:
       - extension
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/php-modernization-skill'
+    upstream: 'https://github.com/lufox-digital/php-modernization-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
       cases: 0
       reviewed: 0
-    updated: '2026-09-26'
+    updated: '2026-12-19'
   typo3-content-blocks:
     group: content-modelling
     superfeature: true
@@ -349,7 +349,7 @@ skills:
     evals:
       cases: 17
       reviewed: 0
-    updated: '2026-10-31'
+    updated: '2026-12-19'
   typo3-copyedit-news:
     group: writing
     superfeature: false
@@ -501,14 +501,14 @@ skills:
     audience:
       - extension
       - site
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/typo3-ckeditor5-skill'
+    upstream: 'https://github.com/lufox-digital/typo3-ckeditor5-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
       cases: 0
       reviewed: 0
-    updated: '2026-10-04'
+    updated: '2026-12-19'
   typo3-shadcn-content-elements:
     group: design-system
     superfeature: true
@@ -540,14 +540,14 @@ skills:
     superfeature: false
     audience:
       - site
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/typo3-vite-skill'
+    upstream: 'https://github.com/lufox-digital/typo3-vite-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
       cases: 0
       reviewed: 0
-    updated: '2026-10-07'
+    updated: '2026-12-19'
   typo3-icon14:
     group: design-system
     superfeature: false
@@ -619,14 +619,14 @@ skills:
     superfeature: false
     audience:
       - site
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/typo3-typoscript-ref-skill'
+    upstream: 'https://github.com/lufox-digital/typo3-typoscript-ref-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
       cases: 23
       reviewed: 0
-    updated: '2026-09-28'
+    updated: '2026-12-19'
   typo3-webcomponents:
     group: v14-development
     superfeature: false
@@ -647,14 +647,14 @@ skills:
       - site
       - extension
       - core
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/typo3-ddev-skill'
+    upstream: 'https://github.com/lufox-digital/typo3-ddev-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
       cases: 0
       reviewed: 0
-    updated: '2026-10-21'
+    updated: '2026-12-19'
   postgres-best-practices:
     group: v14-development
     superfeature: false
@@ -702,14 +702,14 @@ skills:
     audience:
       - site
       - extension
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/typo3-a11y-skill'
+    upstream: 'https://github.com/lufox-digital/typo3-a11y-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
       cases: 0
       reviewed: 0
-    updated: '2026-09-26'
+    updated: '2026-12-19'
   typo3-seo:
     group: search-seo-agents
     superfeature: false
@@ -807,28 +807,28 @@ skills:
     superfeature: false
     audience:
       - site
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/typo3-site-conformance-skill'
+    upstream: 'https://github.com/lufox-digital/typo3-site-conformance-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
       cases: 0
       reviewed: 0
-    updated: '2026-09-26'
+    updated: '2026-12-19'
   security-audit:
     group: security-operations
     superfeature: false
     audience:
       - site
       - extension
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/security-audit-skill'
+    upstream: 'https://github.com/lufox-digital/security-audit-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
-      cases: 25
+      cases: 30
       reviewed: 0
-    updated: '2026-09-27'
+    updated: '2026-12-19'
   security-incident-reporting:
     group: security-operations
     superfeature: false
@@ -848,14 +848,14 @@ skills:
     audience:
       - extension
       - core
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/typo3-testing-skill'
+    upstream: 'https://github.com/lufox-digital/typo3-testing-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
       cases: 0
       reviewed: 0
-    updated: '2026-09-26'
+    updated: '2026-12-19'
   typo3-playwright:
     group: testing-quality
     superfeature: false
@@ -875,14 +875,14 @@ skills:
     superfeature: false
     audience:
       - extension
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/typo3-conformance-skill'
+    upstream: 'https://github.com/lufox-digital/typo3-conformance-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
       cases: 0
       reviewed: 0
-    updated: '2026-09-26'
+    updated: '2026-12-19'
   typo3-simplify:
     group: testing-quality
     superfeature: false
@@ -929,40 +929,40 @@ skills:
     audience:
       - extension
       - core
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/typo3-docs-skill'
+    upstream: 'https://github.com/lufox-digital/typo3-docs-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
       cases: 23
       reviewed: 0
-    updated: '2026-09-26'
+    updated: '2026-12-19'
   typo3-core-contributions:
     group: release-open-source
     superfeature: false
     audience:
       - core
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/typo3-core-contributions-skill'
+    upstream: 'https://github.com/lufox-digital/typo3-core-contributions-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
       cases: 0
       reviewed: 0
-    updated: '2026-09-26'
+    updated: '2026-12-19'
   enterprise-readiness:
     group: release-open-source
     superfeature: false
     audience:
       - extension
-    owner: Netresearch
+    owner: Lufox
     origin: vendored
-    upstream: 'https://github.com/netresearch/enterprise-readiness-skill'
+    upstream: 'https://github.com/lufox-digital/enterprise-readiness-skill'
     license: 'MIT AND CC-BY-SA-4.0'
     evals:
-      cases: 20
+      cases: 24
       reviewed: 0
-    updated: '2026-09-26'
+    updated: '2026-12-19'
   architecture-decision-records:
     group: release-open-source
     superfeature: false

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.7 — 2026-12-19
+
+### Changed
+
+- The skill catalogue names **Lufox** as the publisher of the 16 skills vendored from Lufox Digital GmbH, formerly Netresearch DTT GmbH, and links their upstream repositories at `github.com/lufox-digital`. Eval counts and last-change dates follow typo3-skills 5e8c107, which re-synced those skills.
+
 ## 1.10.6 — 2026-12-19
 
 ### Added

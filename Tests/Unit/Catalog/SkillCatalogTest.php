@@ -130,8 +130,8 @@ final class SkillCatalogTest extends TestCase
         self::assertSame('security-operations', $catalog->skill('legal-impressum')?->group);
         $testing = $catalog->skill('typo3-testing');
         self::assertNotNull($testing);
-        self::assertSame('Netresearch', $testing->owner);
-        self::assertSame('https://github.com/netresearch/typo3-testing-skill', $testing->upstream);
+        self::assertSame('Lufox', $testing->owner);
+        self::assertSame('https://github.com/lufox-digital/typo3-testing-skill', $testing->upstream);
     }
 
     public function testEveryCatalogueLabelExistsInTheLabelFile(): void
