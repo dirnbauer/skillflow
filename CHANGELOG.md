@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.6 — 2026-12-19
+
+### Added
+
+- A **Writing and editing** topic groups the eight TYPO3 writing skills, including seven workflows adapted from Mathias Bolt Lesniak's AI-assisted writing guide and the Desiderio authoring skill. The topic is translated into German, Hungarian and Chinese. The catalogue now covers 69 skills in 13 groups.
+
 ## 1.10.5 — 2026-12-13
 
 ### Fixed
