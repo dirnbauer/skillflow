@@ -110,9 +110,9 @@ skills:
     upstream: ''
     license: ''
     evals:
-      cases: 93
+      cases: 97
       reviewed: 25
-    updated: '2026-12-19'
+    updated: '2026-12-20'
   typo3-upgrade-intake:
     group: proven-site-upgrade
     superfeature: false
@@ -136,9 +136,9 @@ skills:
     upstream: ''
     license: ''
     evals:
-      cases: 9
+      cases: 10
       reviewed: 0
-    updated: '2026-12-19'
+    updated: '2026-12-20'
   typo3-upgrade-closure:
     group: proven-site-upgrade
     superfeature: false
@@ -775,7 +775,7 @@ skills:
     evals:
       cases: 10
       reviewed: 0
-    updated: '2026-12-19'
+    updated: '2026-12-20'
   typo3-backend-rights:
     group: security-operations
     superfeature: true
@@ -841,7 +841,7 @@ skills:
     evals:
       cases: 7
       reviewed: 0
-    updated: '2026-12-19'
+    updated: '2026-12-20'
   typo3-testing:
     group: testing-quality
     superfeature: false
@@ -895,7 +895,7 @@ skills:
     evals:
       cases: 0
       reviewed: 0
-    updated: '2026-07-25'
+    updated: '2026-12-19'
   thermo-nuclear-code-quality-review:
     group: testing-quality
     superfeature: false
@@ -909,7 +909,7 @@ skills:
     evals:
       cases: 7
       reviewed: 0
-    updated: '2026-09-06'
+    updated: '2026-12-19'
   typo3-initial-release:
     group: release-open-source
     superfeature: false

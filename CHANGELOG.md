@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.10 — 2026-12-20
+
+### Changed
+
+- Refreshed the catalogue from typo3-skills `6df3224`. Six skills have new last-change dates, including `typo3-security` and `typo3-upgrade-run`. The catalogue now counts 97 evaluation cases for `typo3-upgrade-run` and 10 for `typo3-upgrade-baseline`.
+
 ## 1.10.9 — 2026-12-19
 
 ### Changed
