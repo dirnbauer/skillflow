@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.11 — 2026-12-20
+
+### Fixed
+
+- On skill detail pages, Markdown checkboxes replace the bullet and align with the first line of text. Wrapped lines start under the text, and ordinary list items keep their markers.
+
 ## 1.10.10 — 2026-12-20
 
 ### Changed
