@@ -410,6 +410,7 @@ a.sf-skill__chip:hover {
 }
 
 .sf-doc {
+  --sf-list-indent: 1.4rem;
   position: relative;
   min-width: 0;
   line-height: 1.7;
@@ -490,6 +491,26 @@ a.sf-skill__chip:hover {
   margin-top: 0.25rem;
 }
 
+/* CommonMark wraps the first line in a paragraph in loose lists. Only
+ * replace the item's own marker, leaving parent and sibling bullets alone. */
+.sf-doc li:has(> input[type="checkbox"], > p:first-child > input[type="checkbox"]) {
+  position: relative;
+  list-style: none;
+
+  & > input[type="checkbox"],
+  & > p:first-child > input[type="checkbox"] {
+    position: absolute;
+    inset-inline-start: calc(-1 * var(--sf-list-indent));
+    inset-block-start: 0.5lh;
+    transform: translateY(-50%);
+    font: inherit;
+    width: 0.9em;
+    height: 0.9em;
+    min-height: 0;
+    margin: 0;
+  }
+}
+
 .sf-doc a {
   color: var(--sf-link);
   text-decoration: underline;
@@ -505,7 +526,7 @@ a.sf-skill__chip:hover {
 }
 
 .sf-doc :is(ul, ol) {
-  padding-inline-start: 1.4rem;
+  padding-inline-start: var(--sf-list-indent);
 }
 
 .sf-doc code,
