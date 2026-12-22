@@ -142,7 +142,7 @@
       </trans-unit>
       <trans-unit id="packs.text" resname="packs.text">
         <source>Each topic installs with one line: it clones the repository once and links the skill folders into your agent's skills folder.</source>
-        <target state="translated">Jedes Thema installiert sich mit einer Zeile: Sie klont das Repository einmal und verlinkt die Skill-Ordner in den Skill-Ordner Ihres Agenten.</target>
+        <target state="translated">Jedes Thema lässt sich mit einem Befehl installieren: Das Repository wird einmal geklont und die Skill-Ordner werden in Ihren Agenten verlinkt.</target>
       </trans-unit>
       <trans-unit id="pack.eyebrow" resname="pack.eyebrow">
         <source>Pack · %s skills</source>
@@ -290,11 +290,11 @@
       </trans-unit>
       <trans-unit id="detail.prompt.text" resname="detail.prompt.text">
         <source>Install the agent skill ‘%1$s’ from %2$s: clone the repository, link the whole folder skills/%1$s (not only SKILL.md) into my agent's skills folder, and tell me how to call it.</source>
-        <target state="translated">Installiere den Agent-Skill „%1$s“ aus %2$s: Klone das Repository, verlinke den ganzen Ordner skills/%1$s (nicht nur SKILL.md) in den Skill-Ordner meines Agenten und sag mir, wie ich ihn aufrufe.</target>
+        <target state="translated">Installiere den Agent-Skill „%1$s“ aus %2$s. Klone das Repository und verlinke den gesamten Ordner skills/%1$s (nicht nur SKILL.md) in den Skill-Ordner meines Agenten. Erkläre mir danach, wie ich ihn aufrufe.</target>
       </trans-unit>
       <trans-unit id="detail.prompt.hint" resname="detail.prompt.hint">
         <source>Paste this into your agent's chat. The agent needs shell access.</source>
-        <target state="translated">Fügen Sie das in den Chat Ihres Agenten ein. Der Agent braucht Zugriff auf die Shell.</target>
+        <target state="translated">Fügen Sie diesen Prompt in den Chat Ihres Agenten ein. Der Agent braucht Zugriff auf die Shell.</target>
       </trans-unit>
       <trans-unit id="detail.prompt.copy" resname="detail.prompt.copy">
         <source>Copy the prompt</source>
@@ -366,11 +366,11 @@
       </trans-unit>
       <trans-unit id="detail.fact.tools" resname="detail.fact.tools">
         <source>Allowed tools</source>
-        <target state="translated">Erlaubte Werkzeuge</target>
+        <target state="translated">Erlaubte Tools</target>
       </trans-unit>
       <trans-unit id="detail.fact.abilities" resname="detail.fact.abilities">
         <source>Abilities</source>
-        <target state="translated">Fähigkeiten (Abilities)</target>
+        <target state="translated">Abilities</target>
       </trans-unit>
       <trans-unit id="detail.source.link" resname="detail.source.link">
         <source>View the source</source>

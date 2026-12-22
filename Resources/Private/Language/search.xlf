@@ -218,7 +218,7 @@
         <source>Copy the command</source>
       </trans-unit>
       <trans-unit id="detail.prompt.text" resname="detail.prompt.text">
-        <source>Install the agent skill ‘%1$s’ from %2$s: clone the repository, link the whole folder skills/%1$s (not only SKILL.md) into my agent's skills folder, and tell me how to call it.</source>
+        <source>Install the agent skill ‘%1$s’ from %2$s. Clone the repository and link the whole skills/%1$s folder (not just SKILL.md) into my agent's skills folder. Then tell me how to call it.</source>
       </trans-unit>
       <trans-unit id="detail.prompt.hint" resname="detail.prompt.hint">
         <source>Paste this into your agent's chat. The agent needs shell access.</source>

@@ -74,7 +74,7 @@
         <source>No active skills</source>
       </trans-unit>
       <trans-unit id="skills.empty.message" resname="skills.empty.message">
-        <source>Add a skill source in nr_llm, synchronize it and enable the reviewed skills you want to run.</source>
+        <source>Add a skill source in nr_llm, synchronise it and enable the reviewed skills you want to run.</source>
       </trans-unit>
       <trans-unit id="skills.manage" resname="skills.manage">
         <source>Manage skills and sources</source>

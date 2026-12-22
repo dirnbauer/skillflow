@@ -18,7 +18,7 @@
       </trans-unit>
       <trans-unit id="group.upgrade-planning.description" resname="group.upgrade-planning.description">
         <source>Estimate the effort, migrate step by step with a rollback point, learn from every run.</source>
-        <target state="translated">Den Aufwand schätzen, Schritt für Schritt mit Rücksprungpunkt migrieren, aus jedem Lauf lernen.</target>
+        <target state="translated">Aufwand schätzen, Schritt für Schritt mit Rollback-Punkt migrieren und aus jedem Lauf lernen.</target>
       </trans-unit>
       <trans-unit id="group.code-migration" resname="group.code-migration">
         <source>Automated code migration</source>
@@ -26,7 +26,7 @@
       </trans-unit>
       <trans-unit id="group.code-migration.description" resname="group.code-migration.description">
         <source>Tools move extension code to v14: Rector for PHP, Fractor for the rest, in batches.</source>
-        <target state="translated">Werkzeuge bringen Extension-Code auf v14: Rector für PHP, Fractor für den Rest, in Stapeln.</target>
+        <target state="translated">Tools migrieren Extension-Code auf v14: Rector für PHP, Fractor für den Rest, gebündelt in Batches.</target>
       </trans-unit>
       <trans-unit id="group.content-modelling" resname="group.content-modelling">
         <source>Content modelling and data</source>
@@ -106,7 +106,7 @@
       </trans-unit>
       <trans-unit id="group.release-open-source.description" resname="group.release-open-source.description">
         <source>First public release, docs on docs.typo3.org, a hardened supply chain, Core contributions.</source>
-        <target state="translated">Erstes öffentliches Release, Doku auf docs.typo3.org, eine gehärtete Lieferkette, Beiträge zum Core.</target>
+        <target state="translated">Erstes öffentliches Release, Doku auf docs.typo3.org, gehärtete Supply-Chain und Beiträge zum Core.</target>
       </trans-unit>
       <trans-unit id="audience.site" resname="audience.site">
         <source>Site builders</source>
@@ -114,7 +114,7 @@
       </trans-unit>
       <trans-unit id="audience.extension" resname="audience.extension">
         <source>Extension authors</source>
-        <target state="translated">Extension-Autor:innen</target>
+        <target state="translated">Extension-Teams</target>
       </trans-unit>
       <trans-unit id="audience.core" resname="audience.core">
         <source>Core contributors</source>
