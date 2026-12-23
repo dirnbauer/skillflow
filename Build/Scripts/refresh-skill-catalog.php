@@ -147,8 +147,8 @@ YAML;
 file_put_contents($catalogFile, $header . "\n" . Yaml::dump($catalog, 4, 2, Yaml::DUMP_EMPTY_ARRAY_AS_SEQUENCE));
 
 // Every skill belongs to exactly one group: the skill search counts its skills
-// per group, and a skill without one is counted in the total but in no group
-// (61 skills, groups adding up to 60). The file is written; the run fails.
+// per group, and an ungrouped skill would make the group counts add up to
+// less than the total. The file is written and the run fails.
 $groups = array_keys((array)($catalog['groups'] ?? []));
 $ungrouped = array_keys(array_filter($catalog['skills'], static fn(array $s): bool => !in_array((string)($s['group'] ?? ''), $groups, true)));
 if ($ungrouped !== []) {
