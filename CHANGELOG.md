@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.12 — 2026-12-23
+
+### Changed
+
+- Simplify German catalogue and search labels, break up long agent prompts and use British English spelling.
+
 ## 1.10.11 — 2026-12-20
 
 ### Fixed
