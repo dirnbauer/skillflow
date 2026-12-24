@@ -8,6 +8,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Module\ModuleProvider;
 use TYPO3\CMS\Backend\Routing\Router;
+use TYPO3\CMS\Core\Cache\CacheDataCollector;
 use TYPO3\CMS\Core\Core\SystemEnvironmentBuilder;
 use TYPO3\CMS\Core\FormProtection\FormProtectionFactory;
 use TYPO3\CMS\Core\Http\NormalizedParams;
@@ -289,6 +290,14 @@ final class ControllerAccessTest extends FunctionalTestCase
         self::assertSame(404, $this->detailController()->showAction(0)->getStatusCode());
     }
 
+    public function testPublicDetailDependsOnItsSkillAndSource(): void
+    {
+        $this->getConnectionPool()->getConnectionForTable('tx_nrllm_skill')->update('tx_nrllm_skill', ['source' => 7], ['uid' => 1]);
+        $collector = new CacheDataCollector();
+        $this->detailController($collector)->showAction(1);
+        self::assertSame(['tx_nrllm_skill_1', 'tx_nrllm_skill_source_7'], array_column($collector->getCacheTags(), 'name'));
+    }
+
     public function testCatalogueOverridesMatchDetailMetadata(): void
     {
         $this->getConnectionPool()->getConnectionForTable('tx_nrllm_skill')->update('tx_nrllm_skill', [
@@ -366,7 +375,7 @@ final class ControllerAccessTest extends FunctionalTestCase
         ));
     }
 
-    private function detailController(): SkillDetailController
+    private function detailController(?CacheDataCollector $collector = null): SkillDetailController
     {
         $controller = new SkillDetailController(
             $this->get(SkillFinder::class),
@@ -401,7 +410,9 @@ final class ControllerAccessTest extends FunctionalTestCase
         new \ReflectionProperty($controller, 'view')->setValue($controller, $view);
         // A frontend request without a site: no search page, no catalogue links.
         new \ReflectionProperty($controller, 'request')->setValue($controller, new ExtbaseRequest(
-            new ServerRequest('https://typo3-testing.local/skill/test-skill')->withAttribute('extbase', new ExtbaseRequestParameters(SkillDetailController::class)),
+            new ServerRequest('https://typo3-testing.local/skill/test-skill')
+                ->withAttribute('frontend.cache.collector', $collector)
+                ->withAttribute('extbase', new ExtbaseRequestParameters(SkillDetailController::class)),
         ));
         return $controller;
     }

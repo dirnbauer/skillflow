@@ -7,6 +7,8 @@ namespace Webconsulting\Skillflow\Tests\Functional\Command;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
+use TYPO3\CMS\Core\Cache\Backend\Typo3DatabaseBackend;
+use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 use Webconsulting\Skillflow\Command\EnableSkillsCommand;
@@ -27,6 +29,10 @@ final class SkillCommandsTest extends FunctionalTestCase
         'apache-solr-for-typo3/solr',
         __DIR__ . '/../../..',
         __DIR__ . '/../Fixtures/Extensions/skillflow_test',
+    ];
+
+    protected array $configurationToUseInTestInstance = [
+        'SYS' => ['caching' => ['cacheConfigurations' => ['pages' => ['backend' => Typo3DatabaseBackend::class]]]],
     ];
 
     private ConnectionPool $pool;
@@ -51,6 +57,24 @@ final class SkillCommandsTest extends FunctionalTestCase
     {
         FakeGitHubClient::reset();
         parent::tearDown();
+    }
+
+    public function testSyncAndEnableInvalidateCachedSkillPages(): void
+    {
+        $cache = $this->get(CacheManager::class)->getCache('pages');
+        $cache->set('detail', 'old', ['tx_nrllm_skill_source_1']);
+        $cache->set('other', 'unrelated', ['tx_nrllm_skill_source_2']);
+        FakeGitHubClient::$files = ['skills/review/SKILL.md' => self::REVIEW_SKILL];
+        $this->runCommand(SyncSkillsCommand::class, ['source' => '1']);
+        self::assertFalse($cache->has('detail'));
+        self::assertTrue($cache->has('other'));
+
+        $cache->set('related', 'empty', ['tx_nrllm_skill']);
+        $cache->set('missing', 'unavailable', ['tx_nrllm_skill_1']);
+        $this->runCommand(EnableSkillsCommand::class, ['skills' => ['1:skills/review/SKILL.md']]);
+        self::assertFalse($cache->has('related'));
+        self::assertFalse($cache->has('missing'));
+        self::assertTrue($cache->has('other'));
     }
 
     public function testSyncCreatesSkillsDisabledForReview(): void

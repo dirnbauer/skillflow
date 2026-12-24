@@ -13,8 +13,10 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use TYPO3\CMS\Core\Cache\CacheManager;
 use Webconsulting\Skillflow\Service\SkillAbilityStore;
 use Webconsulting\Skillflow\Service\SkillAdministrationService;
+use Webconsulting\Skillflow\Service\SkillFinder;
 use Webconsulting\Skillflow\Support\Typed;
 
 /**
@@ -29,6 +31,7 @@ final class SyncSkillsCommand extends Command
 {
     public function __construct(
         private readonly SkillAdministrationService $skills,
+        private readonly CacheManager $caches,
         private readonly SkillAbilityStore $abilityStore,
     ) {
         parent::__construct();
@@ -84,10 +87,15 @@ HELP);
         $failed = 0;
         foreach ($sources as $source) {
             $io->section(sprintf('%s (uid %d, %s)', $source->getTitle(), (int)$source->getUid(), $source->getType()));
-            $result = $this->skills->sync($source);
-            // Store the "abilities:" declarations for the module, the
-            // Claude CLI runner and skillflow:skills:check.
-            $declaringAbilities = $this->abilityStore->refreshSource((int)$source->getUid());
+            try {
+                $result = $this->skills->sync($source);
+                // Store the "abilities:" declarations for the module, the
+                // Claude CLI runner and skillflow:skills:check.
+                $declaringAbilities = $this->abilityStore->refreshSource((int)$source->getUid());
+            } finally {
+                // Both the sync and the direct ability writes affect this source's details.
+                $this->caches->flushCachesInGroupByTags('pages', [SkillFinder::SOURCE_TABLE . '_' . (int)$source->getUid()]);
+            }
             $io->definitionList(
                 ['Status' => $result->status->value],
                 ['Created' => $result->created],

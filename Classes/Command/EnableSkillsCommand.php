@@ -13,8 +13,10 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use TYPO3\CMS\Core\Cache\CacheManager;
 use Webconsulting\Skillflow\Domain\SkillEnableOutcome;
 use Webconsulting\Skillflow\Service\SkillAdministrationService;
+use Webconsulting\Skillflow\Service\SkillFinder;
 use Webconsulting\Skillflow\Support\Typed;
 
 /**
@@ -30,6 +32,7 @@ final class EnableSkillsCommand extends Command
 {
     public function __construct(
         private readonly SkillAdministrationService $skills,
+        private readonly CacheManager $caches,
     ) {
         parent::__construct();
     }
@@ -79,14 +82,24 @@ HELP);
         }
 
         $rows = [];
+        $tags = [];
         $counts = array_fill_keys(array_column(SkillEnableOutcome::cases(), 'value'), 0);
-        foreach ($targets as $skill) {
-            $outcome = $this->skills->enable($skill);
-            $counts[$outcome->value]++;
-            if ($outcome === SkillEnableOutcome::Orphaned && !$all) {
-                $failed++;
+        try {
+            foreach ($targets as $skill) {
+                $outcome = $this->skills->enable($skill);
+                if ($outcome === SkillEnableOutcome::Enabled) {
+                    $tags[] = SkillFinder::SKILL_TABLE . '_' . (int)$skill->getUid();
+                }
+                $counts[$outcome->value]++;
+                if ($outcome === SkillEnableOutcome::Orphaned && !$all) {
+                    $failed++;
+                }
+                $rows[] = [(int)$skill->getUid(), $skill->getIdentifier(), $skill->getName(), $outcome->value];
             }
-            $rows[] = [(int)$skill->getUid(), $skill->getIdentifier(), $skill->getName(), $outcome->value];
+        } finally {
+            if ($tags !== []) {
+                $this->caches->flushCachesInGroupByTags('pages', [SkillFinder::SKILL_TABLE, ...$tags]);
+            }
         }
         $io->table(['UID', 'Identifier', 'Name', 'Outcome'], $rows);
         $io->text(sprintf(

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Webconsulting\Skillflow\Controller;
 
 use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Core\Cache\CacheDataCollectorInterface;
+use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\MetaTag\MetaTagManagerRegistry;
 use TYPO3\CMS\Core\PageTitle\RecordTitleProvider;
 use TYPO3\CMS\Core\Site\Entity\Site;
@@ -40,6 +42,10 @@ final class SkillDetailController extends ActionController
     public function showAction(int $skill = 0): ResponseInterface
     {
         // The route enhancer maps the nr_llm skill name to its record uid.
+        $collector = $this->request->getAttribute('frontend.cache.collector');
+        if ($skill > 0 && $collector instanceof CacheDataCollectorInterface) {
+            $collector->addCacheTags(new CacheTag(SkillFinder::SKILL_TABLE . '_' . $skill));
+        }
         $row = $this->skillFinder->findSkillByUid($skill, false);
 
         if ($row === null) {
@@ -67,6 +73,9 @@ final class SkillDetailController extends ActionController
 
         $name = Typed::string($row['name'] ?? '');
         $sourceUid = Typed::int($row['source'] ?? 0);
+        if ($sourceUid > 0 && $collector instanceof CacheDataCollectorInterface) {
+            $collector->addCacheTags(new CacheTag(SkillFinder::SOURCE_TABLE . '_' . $sourceUid));
+        }
         $source = $this->skillFinder->findSource($sourceUid);
         $site = $this->site();
         $language = $this->language();
@@ -147,7 +156,16 @@ final class SkillDetailController extends ActionController
     private function related(string $name, int $sourceUid, ?SkillCatalog $catalog): array
     {
         $related = [];
-        foreach ($this->skillFinder->findAvailableSkillsByNames($sourceUid, $catalog?->relatedSkills($name) ?? []) as $skill) {
+        $names = $catalog?->relatedSkills($name) ?? [];
+        if ($sourceUid <= 0 || $names === []) {
+            return [];
+        }
+        // A newly enabled skill can enter a previously empty related list.
+        $collector = $this->request->getAttribute('frontend.cache.collector');
+        if ($collector instanceof CacheDataCollectorInterface) {
+            $collector->addCacheTags(new CacheTag(SkillFinder::SKILL_TABLE));
+        }
+        foreach ($this->skillFinder->findAvailableSkillsByNames($sourceUid, $names) as $skill) {
             $related[] = [
                 'name' => $skill['name'],
                 'description' => $skill['description'],

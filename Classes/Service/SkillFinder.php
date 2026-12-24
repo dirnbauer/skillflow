@@ -22,7 +22,8 @@ use Webconsulting\Skillflow\Support\Typed;
 final readonly class SkillFinder
 {
     public const string ASSIGNMENT_FIELD = 'tx_skillflow_nrllm_skills';
-    private const string SKILL_TABLE = 'tx_nrllm_skill';
+    public const string SKILL_TABLE = 'tx_nrllm_skill';
+    public const string SOURCE_TABLE = 'tx_nrllm_skill_source';
     private const string RUN_TABLE = 'tx_skillflow_run';
 
     public function __construct(
@@ -90,10 +91,10 @@ final readonly class SkillFinder
         if ($sourceUid <= 0) {
             return '';
         }
-        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tx_nrllm_skill_source');
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::SOURCE_TABLE);
         $queryBuilder->getRestrictions()->removeAll()->add(GeneralUtility::makeInstance(DeletedRestriction::class));
 
-        return Typed::string($queryBuilder->select('title')->from('tx_nrllm_skill_source')
+        return Typed::string($queryBuilder->select('title')->from(self::SOURCE_TABLE)
             ->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($sourceUid, ParameterType::INTEGER)))
             ->executeQuery()
             ->fetchOne());
@@ -110,9 +111,9 @@ final readonly class SkillFinder
         if ($sourceUid <= 0) {
             return null;
         }
-        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tx_nrllm_skill_source');
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::SOURCE_TABLE);
         $queryBuilder->getRestrictions()->removeAll()->add(GeneralUtility::makeInstance(DeletedRestriction::class));
-        $row = $queryBuilder->select('url', 'ref', 'pinned_sha')->from('tx_nrllm_skill_source')
+        $row = $queryBuilder->select('url', 'ref', 'pinned_sha')->from(self::SOURCE_TABLE)
             ->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($sourceUid, ParameterType::INTEGER)))
             ->executeQuery()
             ->fetchAssociative();
