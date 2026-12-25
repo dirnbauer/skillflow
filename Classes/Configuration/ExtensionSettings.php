@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Webconsulting\Skillflow\Configuration;
 
+use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationExtensionNotConfiguredException;
+use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationPathDoesNotExistException;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use Webconsulting\Skillflow\Support\Typed;
 
@@ -58,7 +60,7 @@ final readonly class ExtensionSettings
     {
         try {
             $raw = Typed::stringKeyedArray($extensionConfiguration->get('skillflow'));
-        } catch (\Throwable) {
+        } catch (ExtensionConfigurationExtensionNotConfiguredException|ExtensionConfigurationPathDoesNotExistException) {
             // Not configured yet (or the extension is mid-install): use the defaults.
             $raw = [];
         }

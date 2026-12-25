@@ -19,11 +19,6 @@ final readonly class EnvironmentGuard
         private ExtensionSettings $settings,
     ) {}
 
-    public function isExecutionAllowed(): bool
-    {
-        return $this->getBlockReason() === null;
-    }
-
     public function getBlockReason(): ?string
     {
         if (!$this->requiresLocalEnvironment()) {

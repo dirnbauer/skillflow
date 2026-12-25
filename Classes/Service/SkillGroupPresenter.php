@@ -5,8 +5,13 @@ declare(strict_types=1);
 namespace Webconsulting\Skillflow\Service;
 
 use Doctrine\DBAL\ParameterType;
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Exception\Page\RootLineException;
+use TYPO3\CMS\Core\Exception\SiteNotFoundException;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
+use TYPO3\CMS\Core\Routing\InvalidRouteArgumentsException;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Core\Site\SiteFinder;
@@ -32,6 +37,7 @@ final class SkillGroupPresenter
         private readonly ConnectionPool $connectionPool,
         private readonly LanguageServiceFactory $languageServiceFactory,
         private readonly SiteFinder $siteFinder,
+        private readonly LoggerInterface $logger = new NullLogger(),
     ) {}
 
     /**
@@ -76,7 +82,13 @@ final class SkillGroupPresenter
         }
         try {
             $uri = $site->getRouter()->generateUri($uid, $language === null ? [] : ['_language' => $language]);
-        } catch (\Throwable) {
+        } catch (InvalidRouteArgumentsException $exception) {
+            $this->logger->warning('Failed to generate skill group page URL', [
+                'site' => $site->getIdentifier(),
+                'group' => $group->key,
+                'pageUid' => $uid,
+                'exception' => $exception,
+            ]);
             return '';
         }
 
@@ -110,7 +122,14 @@ final class SkillGroupPresenter
                     $uid = Typed::int($candidate);
                     break;
                 }
-            } catch (\Throwable) {
+            } catch (SiteNotFoundException) {
+            } catch (RootLineException $exception) {
+                $this->logger->warning('Skipping skill group page candidate with malformed rootline', [
+                    'site' => $site->getIdentifier(),
+                    'pageUid' => Typed::int($candidate),
+                    'slug' => $slug,
+                    'exception' => $exception,
+                ]);
             }
         }
 

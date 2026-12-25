@@ -28,12 +28,6 @@ enum RunStatus: string
         return is_string($value) ? (self::tryFrom($value) ?? self::Failed) : self::Failed;
     }
 
-    /** Whether the run has an outcome that will not change any more. */
-    public function isSettled(): bool
-    {
-        return $this !== self::Running && $this !== self::Pending;
-    }
-
     /** Success, or handed over to an engine that settles it later. */
     public function isAccepted(): bool
     {

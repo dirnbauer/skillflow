@@ -143,7 +143,7 @@ final class SkillWorkflowTest extends FunctionalTestCase
 
         self::assertSame('blocked', $result->status);
         self::assertStringContainsString('hidden, disabled, or orphaned', $result->output);
-        $runs = $this->finder->findRecentRuns();
+        $runs = $this->finder->findRuns(20);
         self::assertCount(1, $runs);
         self::assertSame('blocked', $runs[0]['status']);
     }
@@ -174,7 +174,7 @@ final class SkillWorkflowTest extends FunctionalTestCase
         $result = $this->executionService($engine)->runSkillOnRecord(1, 'pages', 1, 0);
 
         self::assertSame('pending', $result->status);
-        self::assertSame('pending', $this->finder->findRecentRuns()[0]['status']);
+        self::assertSame('pending', $this->finder->findRuns(20)[0]['status']);
     }
 
     public function testEnvironmentBlockPrecedesTokenResolutionAndBeforeCallbacks(): void
@@ -199,7 +199,7 @@ final class SkillWorkflowTest extends FunctionalTestCase
         self::assertInstanceOf(AfterSkillRunEvent::class, $events[0]);
         self::assertSame('Review {title}.', $events[0]->skill['body']);
         self::assertSame('Check {title}.', $events[0]->context->instructions);
-        self::assertSame('blocked', $this->finder->findRecentRuns()[0]['status']);
+        self::assertSame('blocked', $this->finder->findRuns(20)[0]['status']);
     }
 
     public function testNewWorkspaceRecordsAreAutomaticallySentToConfiguredStage(): void
@@ -251,7 +251,7 @@ final class SkillWorkflowTest extends FunctionalTestCase
         $dataHandler->errorLog[] = 'Stage change denied';
         $hook->processCmdmap_postProcess('version', 'pages', 2, $value, $dataHandler);
 
-        self::assertSame([], $this->finder->findRecentRuns());
+        self::assertSame([], $this->finder->findRuns(20));
     }
 
     public function testSuccessfulStageTransitionUsesRecordWorkspace(): void
@@ -278,7 +278,7 @@ final class SkillWorkflowTest extends FunctionalTestCase
         $this->pool->getConnectionForTable('pages')->update('pages', ['t3ver_stage' => 1], ['uid' => 2]);
         $hook->processCmdmap_postProcess('version', 'pages', 2, $value, $dataHandler);
 
-        self::assertSame(7, $this->finder->findRecentRuns()[0]['workspace_uid']);
+        self::assertSame(7, $this->finder->findRuns(20)[0]['workspace_uid']);
     }
 
     public function testExplicitEmptyToolDeclarationDisablesCliAndMcpTools(): void
@@ -347,7 +347,7 @@ final class SkillWorkflowTest extends FunctionalTestCase
         $result = $this->executionService($engine, $dispatcher)->runSkillOnRecord(1, 'pages', 1, 0);
 
         self::assertSame('success', $result->status);
-        self::assertSame('success', $this->finder->findRecentRuns()[0]['status']);
+        self::assertSame('success', $this->finder->findRuns(20)[0]['status']);
     }
 
     private function executionService(ContextAwareSkillRunnerInterface $engine, ?EventDispatcherInterface $dispatcher = null): SkillExecutionService

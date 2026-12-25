@@ -28,10 +28,6 @@ final class SkillCatalogRepository
     /** @var array<string, SkillCatalog|null> parsed files of this request, keyed by path */
     private array $parsed = [];
 
-    public function __construct(
-        private readonly SkillFinder $skillFinder,
-    ) {}
-
     /**
      * @return list<SkillCatalog>
      */
@@ -63,18 +59,6 @@ final class SkillCatalogRepository
         }
 
         return null;
-    }
-
-    /**
-     * The catalogue describing an nr_llm skill record, via its source.
-     *
-     * @param array<string, mixed> $skillRow
-     */
-    public function findForSkill(array $skillRow, ?Site $site): ?SkillCatalog
-    {
-        $source = $this->skillFinder->findSource(Typed::int($skillRow['source'] ?? 0));
-
-        return $source === null ? null : $this->findForRepository($source['url'], $site);
     }
 
     /** Parses one catalogue file; null when it is missing or not a catalogue. */

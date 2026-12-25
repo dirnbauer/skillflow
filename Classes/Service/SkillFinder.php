@@ -248,35 +248,6 @@ final readonly class SkillFinder
     }
 
     /**
-     * @return array<string, mixed>|null
-     */
-    public function findPageByUid(int $pageUid): ?array
-    {
-        if ($pageUid <= 0) {
-            return null;
-        }
-
-        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('pages');
-        $queryBuilder->getRestrictions()->removeAll()->add(GeneralUtility::makeInstance(DeletedRestriction::class));
-        $row = $queryBuilder
-            ->select('uid', 'title', 'doktype', self::ASSIGNMENT_FIELD)
-            ->from('pages')
-            ->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($pageUid, ParameterType::INTEGER)))
-            ->executeQuery()
-            ->fetchAssociative();
-
-        return $row === false ? null : $row;
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    public function findRecentRuns(int $limit = 20): array
-    {
-        return $this->findRuns($limit);
-    }
-
-    /**
      * Newest runs first, optionally narrowed to one workspace and to one page
      * (runs against the page record itself and against its content elements).
      *

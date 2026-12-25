@@ -6,6 +6,7 @@ namespace Webconsulting\Skillflow\Tests\Unit\Configuration;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationExtensionNotConfiguredException;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use Webconsulting\Skillflow\Configuration\ExtensionSettings;
 use Webconsulting\Skillflow\Configuration\RunnerMode;
@@ -114,7 +115,7 @@ final class ExtensionSettingsTest extends TestCase
     public function testUnreadableConfigurationFallsBackToDefaults(): void
     {
         $configuration = self::createStub(ExtensionConfiguration::class);
-        $configuration->method('get')->willThrowException(new \RuntimeException('Not configured'));
+        $configuration->method('get')->willThrowException(new ExtensionConfigurationExtensionNotConfiguredException('Not configured'));
 
         self::assertEquals(new ExtensionSettings(), ExtensionSettings::load($configuration));
     }
