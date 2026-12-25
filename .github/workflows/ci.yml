@@ -14,6 +14,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
+  COMPOSER_CACHE_DIR: /home/runner/.cache/composer
   PHP_EXTENSIONS: bcmath, curl, gd, intl, mbstring, mysqli, pdo_sqlite, zip
 
 jobs:
